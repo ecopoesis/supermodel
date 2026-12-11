@@ -1,0 +1,15 @@
+# Example deployment. Open http://<host>:8000.
+services:
+  supermodel:
+    image: ghcr.io/ecopoesis/supermodel:latest
+    container_name: supermodel
+    restart: unless-stopped
+    user: "1000:1000"            # owner of the files it writes
+    ports:
+      - 8000:8000
+    environment:
+      TZ: Etc/UTC
+      # SUPERMODEL_PASSWORD: change-me   # optional HTTP Basic auth (any username)
+    volumes:
+      - ./data:/data             # settings, model list, HF token (state.json, mode 600)
+      - ./models:/models         # the archive: <org>/<repo>/<artifact>/...

@@ -1,0 +1,117 @@
+/* Theme tokens. Light by default; dark when the system prefers it, unless the user forced
+   light; or when the user forced dark. (index.html sets data-theme before first paint.) */
+:root {
+  --bg: #f6f6f9;
+  --surface: #ffffff;
+  --surface-2: #f0f0f5;
+  --border: #dedee8;
+  --text: #1c1c28;
+  --muted: #6b6b80;
+  --accent: #5b4ccc;
+  --accent-text: #ffffff;
+  --ok: #1f8a4c;
+  --warn: #a86500;
+  --bad: #c0392b;
+  --bar-bg: #e6e6ee;
+  --shadow: 0 1px 2px rgb(20 20 40 / 0.06), 0 2px 8px rgb(20 20 40 / 0.05);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121218;
+    --surface: #1b1b24;
+    --surface-2: #23232f;
+    --border: #30303f;
+    --text: #e6e6ef;
+    --muted: #9a9ab0;
+    --accent: #8f82ff;
+    --accent-text: #0f0f16;
+    --ok: #4cc47f;
+    --warn: #e0a53a;
+    --bad: #ff6b5e;
+    --bar-bg: #2b2b38;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121218;
+  --surface: #1b1b24;
+  --surface-2: #23232f;
+  --border: #30303f;
+  --text: #e6e6ef;
+  --muted: #9a9ab0;
+  --accent: #8f82ff;
+  --accent-text: #0f0f16;
+  --ok: #4cc47f;
+  --warn: #e0a53a;
+  --bad: #ff6b5e;
+  --bar-bg: #2b2b38;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+input[type="text"], input[type="password"], input[type="number"] {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 9px;
+  min-width: 0;
+}
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+button {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+button:hover:not(:disabled) { border-color: var(--muted); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+button.danger { color: var(--bad); }
+button.small { padding: 3px 8px; font-size: 12.5px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+.muted { color: var(--muted); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.grow { flex: 1; }
+
+.bar { height: 6px; background: var(--bar-bg); border-radius: 3px; overflow: hidden; }
+.bar > div { height: 100%; background: var(--accent); transition: width 0.6s ease; }
+.bar.done > div { background: var(--ok); }
+
+.pill {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.pill.done { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+.pill.downloading, .pill.resolving { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.pill.failed { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, transparent); }
+.pill.unavailable { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }

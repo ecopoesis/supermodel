@@ -1,0 +1,6 @@
+fastapi==0.164.0
+uvicorn==0.54.0
+httpx==0.29.0
+# Hugging Face's own tools: the `hf` CLI, available inside the container for manual use.
+huggingface_hub==2.5.0
+hf-xet==1.8.0
